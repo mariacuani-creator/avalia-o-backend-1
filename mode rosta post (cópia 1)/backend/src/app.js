@@ -3,12 +3,17 @@ const app = express();
 app.use(express.json());
 let usuarios = [];
 app.get("/usuarios", (req, res) => {
-  res.send("Respondido")
-  res.status(200).json(usuarios);
-});
+  const nomeBusca = req.query.nome;
+  if (nomeBusca) {
+    const nomes = ususario.filter((i) => {
+      return i.nome.toLowerCase().includes(nomeBusca.toLowerCase());
+    })
+    return res.status(200).json(...usuarios);
 
-
-
+  }
+  res.json([...usuario]);
+    
+  });
 
 app.post("/usuarios", (req, res) => {
   console.log(req.body); 
